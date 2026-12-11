@@ -1,0 +1,144 @@
+
+<div class="pagina">
+
+  <div class="encabezado-pagina">
+    <div>
+      <h1>{{ esEdicion ? 'Editar trailer' : 'Registrar trailer' }}</h1>      <p>Ingresa la información del nuevo trailer.</p>
+    </div>
+
+    <a routerLink="/trailers" class="boton-volver">
+      Volver
+    </a>
+  </div>
+
+  <div class="formulario-contenedor">
+
+    <form #formulario="ngForm" (ngSubmit)="guardarTrailer()">
+
+      <div class="seccion-titulo">
+        <h2>Información general</h2>
+        <p>Completa los datos correspondientes al trailer.</p>
+      </div>
+
+      <div class="grupo-formulario">
+
+        <div class="campo">
+          <label for="placa">Placa del trailer *</label>
+
+          <input
+            type="text"
+            id="placa"
+            name="placa"
+            [(ngModel)]="trailer.placa"
+            placeholder="Ejemplo: C123BCD"
+            required
+            maxlength="15">
+        </div>
+
+        <div class="campo">
+          <label for="paisRegistro">País de registro *</label>
+
+          <select
+            id="paisRegistro"
+            name="paisRegistro"
+            [(ngModel)]="trailer.paisRegistro"
+            required>
+
+            <option value="">Selecciona un país</option>
+            <option value="Guatemala">Guatemala</option>
+            <option value="México">México</option>
+            <option value="Estados Unidos">Estados Unidos</option>
+            <option value="El Salvador">El Salvador</option>
+            <option value="Honduras">Honduras</option>
+            <option value="Nicaragua">Nicaragua</option>
+            <option value="Costa Rica">Costa Rica</option>
+            <option value="Panamá">Panamá</option>
+
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="tipoTrailer">Tipo de trailer *</label>
+
+          <select
+            id="tipoTrailer"
+            name="tipoTrailer"
+            [(ngModel)]="trailer.tipoTrailer"
+            required>
+
+            <option value="">Selecciona el tipo</option>
+            <option value="Plataforma">Plataforma</option>
+            <option value="Refrigerado">Refrigerado</option>
+            <option value="Cisterna">Cisterna</option>
+            <option value="Caja seca">Caja seca</option>
+            <option value="Volteo">Volteo</option>
+            <option value="Portacontenedores">Portacontenedores</option>
+
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="capacidad">Capacidad en kilogramos *</label>
+
+          <input
+            type="number"
+            id="capacidad"
+            name="capacidad"
+            [(ngModel)]="trailer.capacidad"
+            placeholder="Ejemplo: 30000"
+            min="1"
+            required>
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="descripcion">Descripción</label>
+
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            [(ngModel)]="trailer.descripcion"
+            placeholder="Describe las características del trailer..."
+            rows="4">
+          </textarea>
+        </div>
+
+        <div class="campo campo-completo">
+          <label for="estado">Estado operativo *</label>
+
+          <select
+            id="estado"
+            name="estado"
+            [(ngModel)]="trailer.estado"
+            required>
+
+            @for (estado of estados; track estado) {
+              <option [value]="estado">{{ estado }}</option>
+            }
+
+          </select>
+        </div>
+
+      </div>
+
+      @if (mensajeError) {
+        <div class="mensaje-error">
+          {{ mensajeError }}
+        </div>
+      }
+
+      <div class="acciones">
+
+        <a routerLink="/trailers" class="boton-cancelar">
+          Cancelar
+        </a>
+      <button type="submit" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : (esEdicion ? 'Actualizar trailer' : 'Registrar trailer') }}
+      </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

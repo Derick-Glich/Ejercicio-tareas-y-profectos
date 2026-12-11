@@ -1,0 +1,322 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.sistema {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #e0f2fe, #f5f3ff);
+}
+
+/* MENÚ LATERAL */
+
+.menu-lateral {
+  width: 260px;
+  min-height: 100vh;
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    160deg,
+    rgba(153, 27, 27, 0.85),
+    rgba(30, 58, 138, 0.94),
+    rgba(22, 101, 52, 0.85)
+  );
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  color: white;
+  display: flex;
+  flex-direction: column;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 8px 0 30px rgba(15, 23, 42, 0.16);
+
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  padding: 28px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.logo h2 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #ffffff;
+}
+
+.logo p {
+  font-size: 13px;
+  color: #bae6fd;
+  margin-bottom: 0;
+}
+
+/* BOTONES DEL MENÚ */
+
+.menu-lateral nav {
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-lateral nav a {
+  position: relative;
+
+  text-decoration: none;
+  color: #e0f2fe;
+
+  padding: 14px 15px;
+  border-radius: 12px;
+
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  /* Transparencia visible */
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background 700ms ease,
+    color 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms ease,
+    border-color 700ms ease;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.menu-lateral nav a:hover {
+  background: rgba(255, 255, 255, 0.19);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #000000;
+  transform: translateX(5px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* COLORES DE LOS MÓDULOS SELECCIONADOS */
+
+/* Panel de control */
+.menu-lateral nav a.activo[href="/dashboard"] {
+  background: rgba(168, 85, 247, 0.68);
+  border-color: rgba(216, 180, 254, 0.65);
+  box-shadow: 0 6px 22px rgba(147, 51, 234, 0.3);
+}
+
+/* Gestión de tráileres */
+.menu-lateral nav a.activo[href="/trailers"] {
+  background: rgba(37, 99, 235, 0.72);
+  border-color: rgba(147, 197, 253, 0.65);
+  box-shadow: 0 6px 22px rgba(37, 99, 235, 0.3);
+}
+
+/* Registrar tráiler */
+.menu-lateral nav a.activo[href="/registrar-trailer"] {
+  background: rgba(22, 163, 74, 0.72);
+  border-color: rgba(134, 239, 172, 0.65);
+  box-shadow: 0 6px 22px rgba(22, 163, 74, 0.3);
+}
+
+/* Monitoreo GPS */
+.menu-lateral nav a.activo[href="/monitoreo"] {
+  background: rgba(220, 38, 38, 0.72);
+  border-color: rgba(252, 165, 165, 0.65);
+  box-shadow: 0 6px 22px rgba(220, 38, 38, 0.3);
+}
+
+/* Gestión de viajes */
+.menu-lateral nav a.activo[href="/viajes"] {
+  background: rgba(234, 88, 12, 0.75);
+  border-color: rgba(253, 186, 116, 0.65);
+  box-shadow: 0 6px 22px rgba(234, 88, 12, 0.3);
+}
+
+/* Mapa de tráileres */
+.menu-lateral nav a.activo[href="/mapa"] {
+  background: rgba(8, 145, 178, 0.75);
+  border-color: rgba(103, 232, 249, 0.65);
+  box-shadow: 0 6px 22px rgba(8, 145, 178, 0.3);
+}
+
+/* Buscar por placa */
+.menu-lateral nav a.activo[href="/buscar-trailer"] {
+  background: rgba(202, 138, 4, 0.78);
+  border-color: rgba(253, 224, 71, 0.7);
+  box-shadow: 0 6px 22px rgba(202, 138, 4, 0.3);
+}
+
+/* Historial */
+.menu-lateral nav a.activo[href="/historial"] {
+  background: rgba(219, 39, 119, 0.75);
+  border-color: rgba(249, 168, 212, 0.65);
+  box-shadow: 0 6px 22px rgba(219, 39, 119, 0.3);
+}
+
+.menu-lateral nav a.activo {
+  color: #ffffff;
+  font-weight: 800;
+  transform: translateX(5px);
+}
+
+.menu-lateral nav span {
+  margin-right: 8px;
+}
+
+/* PARTE INFERIOR */
+
+.menu-inferior {
+  margin-top: auto;
+  padding: 22px 20px;
+  color: #bfdbfe;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.menu-inferior p {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+/* ENCABEZADO */
+
+.contenido-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+.barra-superior {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  padding: 21px 30px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  box-shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+}
+
+.barra-superior h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #172554;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.barra-superior span {
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 700;
+
+  background: rgba(196, 181, 253, 0.28);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+
+  padding: 9px 15px;
+  border-radius: 25px;
+}
+
+/* CONTENIDO */
+
+.contenido {
+  padding: 30px;
+  min-height: calc(100vh - 75px);
+
+  animation: entradaContenido 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entradaContenido {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .menu-lateral {
+    width: 225px;
+  }
+
+  .contenido {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sistema {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .logo {
+    padding: 18px;
+  }
+
+  .menu-lateral nav {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-lateral nav a {
+    padding: 12px 9px;
+    font-size: 12px;
+  }
+
+  .menu-lateral nav a:hover,
+  .menu-lateral nav a.activo {
+    transform: translateY(-2px);
+  }
+
+  .menu-inferior {
+    display: none;
+  }
+
+  .barra-superior {
+    padding: 15px;
+    flex-wrap: wrap;
+  }
+
+  .contenido {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .menu-lateral nav {
+    grid-template-columns: 1fr;
+  }
+}

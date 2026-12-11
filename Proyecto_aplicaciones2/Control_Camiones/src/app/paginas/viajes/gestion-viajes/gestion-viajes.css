@@ -1,0 +1,234 @@
+
+.contenedor-viajes {
+  padding: 25px;
+  color: #1e293b;
+}
+
+.encabezado {
+  margin-bottom: 25px;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.encabezado p {
+  color: #64748b;
+  margin: 0;
+}
+
+.formulario,
+.tabla-contenedor {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.formulario h2,
+.tabla-contenedor h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #2563eb;
+  color: white;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+button.cancelar {
+  background: #64748b;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+th {
+  background: #172554;
+  color: white;
+  padding: 13px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.editar {
+  background: #0d9488;
+  margin-right: 5px;
+}
+
+.eliminar {
+  background: #dc2626;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+  .contenedor-viajes {
+    padding: 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario,
+  .tabla-contenedor {
+    padding: 15px;
+  }
+}
+
+.seccion-cruces {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.seccion-cruces h3 {
+  margin-top: 0;
+  color: #1e293b;
+}
+
+.seccion-cruces > p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.agregar-cruce {
+  margin-top: 12px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.agregar-cruce:hover {
+  background: #1d4ed8;
+}
+
+.lista-cruces {
+  margin-top: 24px;
+}
+
+.lista-cruces h4 {
+  margin-bottom: 12px;
+  color: #334155;
+}
+
+.cruce-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.cruce-item p {
+  margin: 5px 0;
+  color: #475569;
+}
+
+.cruce-item small {
+  color: #64748b;
+}
+
+.sin-cruces {
+  padding: 15px;
+  color: #64748b;
+  background: white;
+  border-radius: 8px;
+}
+
+.exito {
+  margin-top: 15px;
+  padding: 12px;
+  color: #166534;
+  background: #dcfce7;
+  border-radius: 7px;
+}
+
+@media (max-width: 650px) {
+  .seccion-cruces {
+    padding: 14px;
+  }
+
+  .cruce-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+

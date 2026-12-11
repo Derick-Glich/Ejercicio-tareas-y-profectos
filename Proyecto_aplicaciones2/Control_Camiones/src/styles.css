@@ -1,0 +1,213 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@import 'leaflet/dist/leaflet.css';
+
+/* VARIABLES GENERALES */
+
+:root {
+  --color-primario: #2563eb;
+  --color-secundario: #0d9488;
+  --color-terciario: #9333ea;
+  --color-alerta: #ef4444;
+  --color-naranja: #f97316;
+  --color-amarillo: #eab308;
+
+  /* NUEVO FONDO OSCURO SUAVE */
+  --color-fondo: #20252d;
+  --color-texto: #e2e5e9;
+  --color-borde: #414854;
+
+  --fuente-principal: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-principal);
+  background: #20252d;
+  color: #e2e5e9;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* APLICAR TIPOGRAFÍA A TODO */
+
+button,
+input,
+select,
+textarea,
+option {
+  font-family: var(--fuente-principal);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fuente-principal);
+  letter-spacing: -0.4px;
+  font-weight: 800;
+}
+
+p,
+span,
+label,
+a,
+td,
+th,
+li {
+  font-family: var(--fuente-principal);
+}
+
+/* TRANSICIONES ENTRE PÁGINAS */
+
+::view-transition-old(root) {
+  animation: salidaPagina 500ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: entradaPagina 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entradaPagina {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes salidaPagina {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(2px);
+  }
+}
+
+/* TARJETAS */
+
+.card,
+.tarjeta,
+.estadistica,
+.stat-card,
+.panel {
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms ease,
+    border-color 500ms ease;
+}
+
+.card:hover,
+.tarjeta:hover,
+.estadistica:hover,
+.stat-card:hover,
+.panel:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+}
+
+/* BOTONES */
+
+button {
+  font-weight: 600;
+  transition:
+    transform 350ms ease,
+    box-shadow 350ms ease,
+    filter 350ms ease;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.18);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* FORMULARIOS */
+
+input,
+select,
+textarea {
+  font-size: 13px;
+  transition:
+    border-color 400ms ease,
+    box-shadow 400ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+/* TABLAS */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  font-weight: 700;
+}
+
+td {
+  font-weight: 500;
+}
+
+tbody tr {
+  transition: background-color 350ms ease;
+}
+
+tbody tr:hover {
+  background-color: #eff6ff;
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

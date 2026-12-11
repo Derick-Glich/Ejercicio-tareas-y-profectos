@@ -1,0 +1,153 @@
+.contenedor-busqueda {
+  padding: 25px;
+  color: #1e293b;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.encabezado p {
+  color: #64748b;
+}
+
+.buscador,
+.resultado {
+  background: white;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.buscador form {
+  display: flex;
+  gap: 12px;
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  text-transform: uppercase;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+.titulo-resultado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.titulo-resultado h2 {
+  margin-bottom: 5px;
+}
+
+.titulo-resultado p {
+  color: #64748b;
+  margin-top: 0;
+}
+
+.estado {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.datos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.datos-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.datos-grid span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.datos-grid strong {
+  font-size: 14px;
+}
+
+.resultado a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #172554;
+  color: white;
+  padding: 12px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+}
+
+@media (max-width: 650px) {
+  .contenedor-busqueda {
+    padding: 12px;
+  }
+
+  .buscador form {
+    flex-direction: column;
+  }
+
+  .datos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-resultado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

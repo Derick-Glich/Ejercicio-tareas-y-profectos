@@ -1,0 +1,264 @@
+{
+  "trailers": [
+    {
+      "id": 1,
+      "placa": "C123BCD",
+      "paisRegistro": "México",
+      "tipoTrailer": "Plataforma",
+      "capacidad": 30000,
+      "descripcion": "Trailer para carga general",
+      "estado": "Detenido"
+    },
+    {
+      "id": 2,
+      "placa": "P456XYZ",
+      "paisRegistro": "Mexico",
+      "tipoTrailer": "Refrigerado",
+      "capacidad": 25000,
+      "descripcion": "Trailer para productos refrigerados",
+      "estado": "En tránsito"
+    },
+    {
+      "id": 3,
+      "placa": "T789ABC",
+      "paisRegistro": "Guatemala",
+      "tipoTrailer": "Cisterna",
+      "capacidad": 20000,
+      "descripcion": "Trailer para transporte de líquidos",
+      "estado": "En mantenimiento"
+    },
+    {
+      "placa": "C12B25",
+      "paisRegistro": "Guatemala",
+      "tipoTrailer": "Plataforma",
+      "capacidad": 7,
+      "descripcion": "es pesaso",
+      "estado": "Asignado",
+      "id": 4
+    },
+    {
+      "placa": "25",
+      "paisRegistro": "Guatemala",
+      "tipoTrailer": "Refrigerado",
+      "capacidad": 25,
+      "descripcion": "",
+      "estado": "En servicio",
+      "id": 5
+    },
+    {
+      "placa": "C65",
+      "paisRegistro": "Panamá",
+      "tipoTrailer": "Refrigerado",
+      "capacidad": 5,
+      "descripcion": "",
+      "estado": "En tránsito",
+      "id": 6
+    },
+    {
+      "placa": "458",
+      "paisRegistro": "México",
+      "tipoTrailer": "Cisterna",
+      "capacidad": 3,
+      "descripcion": "",
+      "estado": "En servicio",
+      "id": 7
+    },
+    {
+      "placa": "DASD",
+      "paisRegistro": "Estados Unidos",
+      "tipoTrailer": "Refrigerado",
+      "capacidad": 2,
+      "descripcion": "",
+      "estado": "Detenido",
+      "id": 8
+    },
+    {
+      "placa": "2026",
+      "paisRegistro": "Guatemala",
+      "tipoTrailer": "Plataforma",
+      "capacidad": 3000,
+      "descripcion": "",
+      "estado": "En tránsito",
+      "id": 9
+    },
+    {
+      "placa": "DER",
+      "paisRegistro": "Costa Rica",
+      "tipoTrailer": "Cisterna",
+      "capacidad": 5,
+      "descripcion": "",
+      "estado": "En tránsito",
+      "id": 10
+    }
+  ],
+  "ubicaciones": [
+    {
+      "id": 1,
+      "trailerId": 1,
+      "latitud": 14.6349,
+      "longitud": -90.5069,
+      "fechaActualizacion": "2026-12-09T10:00:00"
+    },
+    {
+      "id": 2,
+      "trailerId": 2,
+      "latitud": 19.4326,
+      "longitud": -99.1332,
+      "fechaActualizacion": "2026-12-09T10:05:00"
+    },
+    {
+      "id": 3,
+      "trailerId": 3,
+      "latitud": 14.6349,
+      "longitud": -90.5069,
+      "fechaActualizacion": "2026-12-09T10:10:00"
+    },
+    {
+      "trailerId": 4,
+      "latitud": 14.6357,
+      "longitud": -90.5061,
+      "fechaActualizacion": "2026-12-10T07:09:49.856Z",
+      "id": 4
+    },
+    {
+      "trailerId": 5,
+      "latitud": 14.6359,
+      "longitud": -90.5059,
+      "fechaActualizacion": "2026-12-10T07:09:49.860Z",
+      "id": 5
+    },
+    {
+      "trailerId": 6,
+      "latitud": 14.6361,
+      "longitud": -90.5057,
+      "fechaActualizacion": "2026-12-10T07:09:49.862Z",
+      "id": 6
+    },
+    {
+      "trailerId": 7,
+      "latitud": 14.6363,
+      "longitud": -90.5055,
+      "fechaActualizacion": "2026-12-10T07:09:49.864Z",
+      "id": 7
+    },
+    {
+      "trailerId": 7,
+      "latitud": 14.6363,
+      "longitud": -90.5055,
+      "fechaActualizacion": "2026-12-10T07:09:49.864Z",
+      "id": 8
+    },
+    {
+      "trailerId": 5,
+      "latitud": 14.6364,
+      "longitud": -90.5055,
+      "fechaActualizacion": "2026-12-10T07:10:23.110Z",
+      "id": 9
+    },
+    {
+      "trailerId": 5,
+      "latitud": 14.6369,
+      "longitud": -90.5051,
+      "fechaActualizacion": "2026-12-10T07:10:33.109Z",
+      "id": 10
+    },
+    {
+      "trailerId": 5,
+      "latitud": 14.6374,
+      "longitud": -90.5047,
+      "fechaActualizacion": "2026-12-10T07:10:43.108Z",
+      "id": 11
+    },
+    {
+      "trailerId": 5,
+      "latitud": 14.6379,
+      "longitud": -90.5043,
+      "fechaActualizacion": "2026-12-10T07:10:53.534Z",
+      "id": 12
+    },
+    {
+      "trailerId": 5,
+      "latitud": 14.6384,
+      "longitud": -90.5039,
+      "fechaActualizacion": "2026-12-10T07:11:03.115Z",
+      "id": 13
+    },
+    {
+      "trailerId": 8,
+      "latitud": 14.6365,
+      "longitud": -90.5053,
+      "fechaActualizacion": "2026-12-10T07:11:08.784Z",
+      "id": 14
+    },
+    {
+      "trailerId": 8,
+      "latitud": 14.637,
+      "longitud": -90.5049,
+      "fechaActualizacion": "2026-12-10T07:11:32.910Z",
+      "id": 15
+    },
+    {
+      "trailerId": 8,
+      "latitud": 14.6375,
+      "longitud": -90.5045,
+      "fechaActualizacion": "2026-12-10T07:11:42.910Z",
+      "id": 16
+    },
+    {
+      "trailerId": 8,
+      "latitud": 14.638,
+      "longitud": -90.5041,
+      "fechaActualizacion": "2026-12-10T07:12:07.750Z",
+      "id": 17
+    },
+    {
+      "trailerId": 9,
+      "latitud": 14.6367,
+      "longitud": -90.5051,
+      "fechaActualizacion": "2026-12-10T21:01:17.809Z",
+      "id": 18
+    },
+    {
+      "trailerId": 9,
+      "latitud": 14.6372,
+      "longitud": -90.5047,
+      "fechaActualizacion": "2026-12-10T21:01:44.763Z",
+      "id": 19
+    },
+    {
+      "trailerId": 9,
+      "latitud": 14.0883,
+      "longitud": -87.17609999999999,
+      "fechaActualizacion": "2026-12-10T21:31:19.793Z",
+      "id": 20
+    },
+    {
+      "trailerId": 9,
+      "latitud": 14.0883,
+      "longitud": -87.17609999999999,
+      "fechaActualizacion": "2026-12-10T21:57:07.297Z",
+      "id": 21
+    }
+  ],
+  "viajes": [
+    {
+      "trailerId": 9,
+      "paisOrigen": "Guatemala",
+      "paisDestino": "mexico",
+      "ruta": "Guatemala - Honduras - México",
+      "fechaSalida": "2026-12-01T21:56:00.000Z",
+      "fechaEstimadaLlegada": "2026-12-31T21:56:00.000Z",
+      "paisActual": "Honduras",
+      "estado": "En curso",
+      "crucesFronterizos": [
+        {
+          "pais": "Honduras",
+          "puestoFronterizo": "Aguas Calientes",
+          "fechaHora": "2026-12-19T21:56:00.000Z"
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "actividades": []
+}

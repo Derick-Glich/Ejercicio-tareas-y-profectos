@@ -1,0 +1,67 @@
+
+<div class="sistema">
+
+  <aside class="menu-lateral">
+
+    <div class="logo">
+      <h2>CONTROL TRAILERS</h2>
+      <p>Sistema de transporte</p>
+    </div>
+
+    <nav>
+
+      <a routerLink="/dashboard" routerLinkActive="activo">
+        Panel de control
+      </a>
+
+      <a routerLink="/trailers" routerLinkActive="activo">
+        <span>▣</span> Gestión de trailers
+      </a>
+
+      <a routerLink="/registrar-trailer" routerLinkActive="activo">
+        <span>＋</span> Registrar trailer
+      </a>
+
+      <a routerLink="/monitoreo" routerLinkActive="activo">
+        <span>⌖</span> Monitoreo GPS
+      </a>
+
+      <a routerLink="/viajes" routerLinkActive="activo">
+        Gestión de viajes
+      </a>
+
+      <a routerLink="/mapa" routerLinkActive="activo">
+        Mapa de tráileres
+      </a>
+
+      <a routerLink="/buscar-trailer" routerLinkActive="activo">
+        Buscar por placa
+      </a>
+
+      <a routerLink="/historial" routerLinkActive="activo">
+        Historial y trazabilidad
+      </a>
+
+    </nav>
+
+    <div class="menu-inferior">
+      <p>Control de transporte</p>
+      <small>Versión académica</small>
+    </div>
+
+  </aside>
+
+  <main class="contenido-principal">
+
+    <header class="barra-superior">
+      <h2>Sistema de monitoreo y control</h2>
+      <span>Administración de trailers</span>
+    </header>
+
+    <section class="contenido">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+</div>

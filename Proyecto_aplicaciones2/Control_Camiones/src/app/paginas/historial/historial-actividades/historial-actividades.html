@@ -1,0 +1,167 @@
+<div class="pagina">
+
+  <header class="encabezado">
+    <div>
+      <h1>Historial y trazabilidad</h1>
+      <p>Consulta las actividades de Movimiento</p>
+    </div>
+
+    <button class="btn-actualizar" (click)="cargarHistorial()">
+      ↻ Actualizar historial
+    </button>
+  </header>
+
+  @if (cargando) {
+    <div class="mensaje">
+      Cargando historial
+    </div>
+  }
+
+  @if (error) {
+    <div class="mensaje error">
+      {{ error }}
+    </div>
+  }
+
+  @if (!cargando) {
+
+    <section class="resumen">
+
+      <div class="tarjeta">
+        <span>Total de actividades</span>
+        <strong>{{ totalActividades }}</strong>
+      </div>
+
+      <div class="tarjeta">
+        <span>Ubicaciones registradas</span>
+        <strong>{{ totalUbicaciones }}</strong>
+      </div>
+
+      <div class="tarjeta">
+        <span>Cambios de estado</span>
+        <strong>{{ totalCambiosEstado }}</strong>
+      </div>
+
+      <div class="tarjeta">
+        <span>Actividades de viajes</span>
+        <strong>{{ totalViajes }}</strong>
+      </div>
+
+    </section>
+
+    <section class="filtros">
+
+      <h2>Buscar actividades</h2>
+
+      <div class="campos-filtro">
+
+        <div class="campo">
+          <label>Placa del tráiler</label>
+          <input
+            type="text"
+            [(ngModel)]="filtroPlaca"
+            (ngModelChange)="filtrarHistorial()"
+            placeholder="Ejemplo: P-123ABC">
+        </div>
+
+        <div class="campo">
+          <label>Tipo de actividad</label>
+
+          <select
+            [(ngModel)]="filtroTipo"
+            (ngModelChange)="filtrarHistorial()">
+
+            <option value="Todos">Todas las actividades</option>
+            <option value="Tráiler registrado">Tráiler registrado</option>
+            <option value="Tráiler actualizado">Tráiler actualizado</option>
+            <option value="Tráiler eliminado">Tráiler eliminado</option>
+            <option value="Estado modificado">Estado modificado</option>
+            <option value="Viaje registrado">Viaje registrado</option>
+            <option value="Viaje actualizado">Viaje actualizado</option>
+            <option value="Viaje eliminado">Viaje eliminado</option>
+            <option value="Cruce fronterizo registrado">Cruce fronterizo registrado</option>
+            <option value="Cruce fronterizo eliminado">Cruce fronterizo eliminado</option>
+            <option value="Ubicación actualizada">Ubicación actualizada</option>
+
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Fecha</label>
+          <input
+            type="date"
+            [(ngModel)]="filtroFecha"
+            (ngModelChange)="filtrarHistorial()">
+        </div>
+
+        <button class="btn-limpiar" (click)="limpiarFiltros()">
+          Limpiar filtros
+        </button>
+
+      </div>
+    </section>
+
+    <section class="seccion-historial">
+
+      <div class="titulo-historial">
+        <div>
+          <h2>Registro de actividades</h2>
+          <p>{{ historialFiltrado.length }} resultado(s) encontrado(s)</p>
+        </div>
+      </div>
+
+      @if (historialFiltrado.length > 0) {
+
+        <div class="tabla-contenedor">
+
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Placa</th>
+                <th>Actividad</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (evento of historialFiltrado; track $index) {
+                <tr>
+                  <td class="fecha">
+                    {{ evento.fechaHora | date:'dd/MM/yyyy HH:mm:ss' }}
+                  </td>
+
+                  <td class="placa">
+                    {{ evento.placa }}
+                  </td>
+
+                  <td>
+                    <span class="etiqueta" [ngClass]="obtenerColor(evento.tipo)">
+                      {{ evento.tipo }}
+                    </span>
+                  </td>
+
+                  <td class="descripcion">
+                    {{ evento.descripcion }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+
+        </div>
+
+      } @else {
+
+        <div class="sin-resultados">
+          <h3>No se encontraron actividades</h3>
+          <p>Prueba modificando los filtros o realiza alguna operación en el sistema.</p>
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</div>

@@ -1,0 +1,291 @@
+
+<div class="contenedor-viajes">
+
+  <div class="encabezado">
+    <div>
+      <h1>Gestión de viajes internacionales</h1>
+      <p>Registra y administra los viajes y cruces fronterizos de cada tráiler.</p>
+    </div>
+  </div>
+
+  <section class="formulario">
+
+    <h2>{{ esEdicion ? 'Editar viaje' : 'Registrar nuevo viaje' }}</h2>
+
+    <form (ngSubmit)="guardarViaje()">
+
+      <div class="form-grid">
+
+        <div class="campo">
+          <label>Tráiler</label>
+          <select name="trailerId" [(ngModel)]="viaje.trailerId" required>
+            <option [ngValue]="0">Seleccionar tráiler</option>
+
+            @for (trailer of trailers; track trailer.id) {
+              <option [ngValue]="trailer.id">
+                {{ trailer.placa }} - {{ trailer.tipoTrailer }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>País de origen</label>
+          <input
+            name="paisOrigen"
+            [(ngModel)]="viaje.paisOrigen"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>País de destino</label>
+          <input
+            name="paisDestino"
+            [(ngModel)]="viaje.paisDestino"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>País actual</label>
+          <input
+            name="paisActual"
+            [(ngModel)]="viaje.paisActual"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Ruta del viaje</label>
+          <input
+            name="ruta"
+            [(ngModel)]="viaje.ruta"
+            placeholder="Ej. Guatemala - Honduras - México"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Estado del viaje</label>
+          <select name="estado" [(ngModel)]="viaje.estado">
+            @for (estado of estados; track estado) {
+              <option [value]="estado">{{ estado }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Fecha y hora de salida</label>
+          <input
+            type="datetime-local"
+            name="fechaSalida"
+            [(ngModel)]="viaje.fechaSalida"
+            required>
+        </div>
+
+        <div class="campo">
+          <label>Fecha estimada de llegada</label>
+          <input
+            type="datetime-local"
+            name="fechaLlegada"
+            [(ngModel)]="viaje.fechaEstimadaLlegada"
+            required>
+        </div>
+
+      </div>
+
+      <section class="seccion-cruces">
+
+        <h3>Registro de cruces fronterizos</h3>
+
+        <p>
+          Agrega los puestos fronterizos por los que ha pasado el tráiler.
+          El último cruce registrado actualizará el país actual.
+        </p>
+
+        <div class="form-grid">
+
+          <div class="campo">
+            <label>País del cruce</label>
+            <input
+              name="paisCruce"
+              [(ngModel)]="nuevoCruce.pais"
+              placeholder="Ej. Honduras">
+          </div>
+
+          <div class="campo">
+            <label>Puesto fronterizo</label>
+            <input
+              name="puestoFronterizo"
+              [(ngModel)]="nuevoCruce.puestoFronterizo"
+              placeholder="Ej. Agua Caliente">
+          </div>
+
+          <div class="campo">
+            <label>Fecha y hora del cruce</label>
+            <input
+              type="datetime-local"
+              name="fechaCruce"
+              [(ngModel)]="nuevoCruce.fechaHora">
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="agregar-cruce"
+          (click)="agregarCruce()">
+          + Agregar cruce fronterizo
+        </button>
+
+        <div class="lista-cruces">
+
+          <h4>Cruces registrados</h4>
+
+          @for (cruce of viaje.crucesFronterizos ?? []; track $index) {
+
+            <div class="cruce-item">
+
+              <div>
+                <strong>{{ cruce.pais }}</strong>
+                <p>{{ cruce.puestoFronterizo }}</p>
+                <small>
+                  {{ cruce.fechaHora | date:'dd/MM/yyyy HH:mm' }}
+                </small>
+              </div>
+
+              <button
+                type="button"
+                class="eliminar"
+                (click)="eliminarCruce($index)">
+                Eliminar
+              </button>
+
+            </div>
+
+          } @empty {
+
+            <p class="sin-cruces">
+              Todavía no hay cruces fronterizos registrados.
+            </p>
+
+          }
+
+        </div>
+
+      </section>
+
+      @if (mensajeError) {
+        <p class="error">{{ mensajeError }}</p>
+      }
+
+      @if (mensajeExito) {
+        <p class="exito">{{ mensajeExito }}</p>
+      }
+
+      <div class="botones">
+
+        <button type="submit" [disabled]="guardando">
+          {{
+            guardando
+              ? 'Guardando...'
+              : (esEdicion ? 'Actualizar viaje' : 'Registrar viaje')
+          }}
+        </button>
+
+        @if (esEdicion) {
+          <button
+            type="button"
+            class="cancelar"
+            (click)="cancelarEdicion()">
+            Cancelar
+          </button>
+        }
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <section class="tabla-contenedor">
+
+    <h2>Viajes registrados</h2>
+
+    <div class="tabla-scroll">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Tráiler</th>
+            <th>Origen</th>
+            <th>Destino</th>
+            <th>Ruta</th>
+            <th>País actual</th>
+            <th>Cruces</th>
+            <th>Salida</th>
+            <th>Llegada estimada</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (v of viajes; track v.id) {
+
+            <tr>
+              <td>{{ nombreTrailer(v.trailerId) }}</td>
+              <td>{{ v.paisOrigen }}</td>
+              <td>{{ v.paisDestino }}</td>
+              <td>{{ v.ruta }}</td>
+              <td>{{ v.paisActual }}</td>
+
+              <td>
+                {{ v.crucesFronterizos?.length ?? 0 }}
+              </td>
+
+              <td>
+                {{ v.fechaSalida | date:'dd/MM/yyyy HH:mm' }}
+              </td>
+
+              <td>
+                {{ v.fechaEstimadaLlegada | date:'dd/MM/yyyy HH:mm' }}
+              </td>
+
+              <td>{{ v.estado }}</td>
+
+              <td>
+                <button
+                  class="editar"
+                  type="button"
+                  (click)="editarViaje(v)">
+                  Editar
+                </button>
+
+                <button
+                  class="eliminar"
+                  type="button"
+                  (click)="eliminarViaje(v.id!)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="10">
+                Todavía no hay viajes registrados.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
