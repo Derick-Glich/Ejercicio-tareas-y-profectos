@@ -1,0 +1,108 @@
+
+<div class="contenedor-mapa">
+
+  <div class="encabezado-mapa">
+    <div>
+      <h1>Mapa de monitoreo de tráileres</h1>
+      <p>Consulta las ubicaciones y recorridos registrados.</p>
+    </div>
+
+    <button type="button" (click)="actualizarMapa()">
+      Actualizar mapa
+    </button>
+  </div>
+
+  @if (cargando) {
+    <p>Cargando información del mapa...</p>
+  }
+
+  @if (mensajeError) {
+    <p class="error">{{ mensajeError }}</p>
+  }
+
+  <div class="leyenda">
+    <span><i class="verde"></i> Disponible</span>
+    <span><i class="azul"></i> Asignado</span>
+    <span><i class="celeste"></i> En servicio</span>
+    <span><i class="morado"></i> En tránsito</span>
+    <span><i class="amarillo"></i> Detenido</span>
+    <span><i class="naranja"></i> En mantenimiento</span>
+    <span><i class="rojo"></i> Fuera de servicio</span>
+  </div>
+
+  <div class="mapa" #mapa></div>
+
+  @if (trailerSeleccionado && ubicacionSeleccionada) {
+
+    <section class="detalle-mapa">
+
+      <div class="detalle-titulo">
+        <div>
+          <h2>{{ trailerSeleccionado.placa }}</h2>
+          <p>{{ trailerSeleccionado.tipoTrailer }}</p>
+        </div>
+
+        <button type="button" (click)="centrarTrailer()">
+          Centrar en el mapa
+        </button>
+      </div>
+
+      <div class="detalle-grid">
+
+        <div>
+          <span>País de registro</span>
+          <strong>{{ trailerSeleccionado.paisRegistro }}</strong>
+        </div>
+
+        <div>
+          <span>Estado operativo</span>
+          <strong>{{ trailerSeleccionado.estado }}</strong>
+        </div>
+
+        <div>
+          <span>Latitud</span>
+          <strong>{{ ubicacionSeleccionada.latitud | number:'1.4-6' }}</strong>
+        </div>
+
+        <div>
+          <span>Longitud</span>
+          <strong>{{ ubicacionSeleccionada.longitud | number:'1.4-6' }}</strong>
+        </div>
+
+        <div>
+          <span>Última actualización</span>
+          <strong>
+            {{ ubicacionSeleccionada.fechaActualizacion | date:'dd/MM/yyyy HH:mm:ss' }}
+          </strong>
+        </div>
+
+      </div>
+
+      @if (viajeSeleccionado) {
+
+        <div class="detalle-viaje">
+          <h3>Información del viaje</h3>
+
+          <p><strong>Origen:</strong> {{ viajeSeleccionado.paisOrigen }}</p>
+          <p><strong>Destino:</strong> {{ viajeSeleccionado.paisDestino }}</p>
+          <p><strong>Ruta:</strong> {{ viajeSeleccionado.ruta }}</p>
+          <p><strong>País actual:</strong> {{ viajeSeleccionado.paisActual }}</p>
+          <p><strong>Estado:</strong> {{ viajeSeleccionado.estado }}</p>
+
+          <p>
+            <strong>Llegada estimada:</strong>
+            {{ viajeSeleccionado.fechaEstimadaLlegada | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+        </div>
+
+      } @else {
+        <p>Este tráiler todavía no tiene viajes registrados.</p>
+      }
+
+    </section>
+
+  } @else if (!cargando) {
+    <p>Selecciona un marcador del mapa para consultar un tráiler.</p>
+  }
+
+</div>

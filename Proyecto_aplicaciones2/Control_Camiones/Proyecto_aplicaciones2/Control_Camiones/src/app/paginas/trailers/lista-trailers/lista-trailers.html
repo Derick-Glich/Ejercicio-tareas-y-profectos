@@ -1,0 +1,118 @@
+
+<div class="pagina">
+
+  <div class="encabezado-pagina">
+    <div>
+      <h1>Gestión de trailers</h1>
+      <p>Consulta, administra y controla los estados operativos de los trailers.</p>
+    </div>
+
+    <a routerLink="/registrar-trailer" class="boton-agregar">
+      + Registrar trailer
+    </a>
+  </div>
+
+  <div class="resumen">
+    <div class="tarjeta-resumen">
+      <span>Total de trailers registrados</span>
+      <strong>{{ trailers.length }}</strong>
+    </div>
+  </div>
+
+  @if (cargando) {
+    <div class="mensaje">
+      Cargando información de los trailers...
+    </div>
+  }
+
+  @if (mensajeError) {
+    <div class="mensaje-error">
+      {{ mensajeError }}
+      <button (click)="obtenerTrailers()">Reintentar</button>
+    </div>
+  }
+
+  @if (!cargando && !mensajeError) {
+
+    @if (trailers.length > 0) {
+
+      <div class="tabla-contenedor">
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Placa</th>
+              <th>País</th>
+              <th>Tipo</th>
+              <th>Capacidad (kg)</th>
+              <th>Estado operativo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (trailer of trailers; track trailer.id) {
+              <tr>
+                <td>{{ trailer.id }}</td>
+                <td>{{ trailer.placa }}</td>
+                <td>{{ trailer.paisRegistro }}</td>
+                <td>{{ trailer.tipoTrailer }}</td>
+                <td>{{ trailer.capacidad | number }}</td>
+
+                <td>
+                  <div class="control-estado">
+                    <span [class]="'estado ' + claseEstado(trailer.estado)">
+                      {{ trailer.estado }}
+                    </span>
+
+                    <select
+                      [value]="trailer.estado"
+                      [disabled]="guardandoEstadoId === trailer.id"
+                      (change)="cambiarEstado(trailer, $any($event.target).value)">
+                      @for (estado of estados; track estado) {
+                        <option [value]="estado">
+                          {{ estado }}
+                        </option>
+                      }
+                    </select>
+
+                    @if (guardandoEstadoId === trailer.id) {
+                      <small>Guardando...</small>
+                    }
+                  </div>
+                </td>
+
+                <td>
+                  <div class="acciones">
+                    <a
+                      [routerLink]="['/editar-trailer', trailer.id]"
+                      class="boton-editar">
+                      Editar
+                    </a>
+
+                    <button
+                      class="boton-eliminar"
+                      (click)="eliminarTrailer(trailer.id!)">
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+      </div>
+
+    } @else {
+
+      <div class="mensaje">
+        No existen trailers registrados.
+      </div>
+
+    }
+
+  }
+
+</div>

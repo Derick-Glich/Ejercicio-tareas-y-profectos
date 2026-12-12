@@ -1,0 +1,155 @@
+
+.contenedor-mapa {
+  padding: 25px;
+  color: #1e293b;
+}
+
+.encabezado-mapa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.encabezado-mapa h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+.encabezado-mapa p {
+  margin: 0;
+  color: #64748b;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 20px 0;
+  font-size: 12px;
+}
+
+.leyenda span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leyenda i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.verde { background: #16a34a; }
+.azul { background: #2563eb; }
+.celeste { background: #0891b2; }
+.morado { background: #7c3aed; }
+.amarillo { background: #f59e0b; }
+.naranja { background: #ea580c; }
+.rojo { background: #dc2626; }
+
+.mapa {
+  width: 100%;
+  height: 520px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  z-index: 1;
+}
+
+.detalle-mapa {
+  background: white;
+  padding: 22px;
+  margin-top: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.detalle-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.detalle-titulo h2 {
+  margin: 0 0 5px;
+}
+
+.detalle-titulo p {
+  color: #64748b;
+  margin: 0;
+}
+
+.detalle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.detalle-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px;
+  background: #f8fafc;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.detalle-grid span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.detalle-grid strong {
+  font-size: 14px;
+}
+
+.detalle-viaje {
+  margin-top: 20px;
+  padding: 15px;
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+}
+
+.detalle-viaje h3 {
+  margin-top: 0;
+}
+
+.error {
+  color: #dc2626;
+}
+
+@media (max-width: 700px) {
+  .contenedor-mapa {
+    padding: 12px;
+  }
+
+  .encabezado-mapa,
+  .detalle-titulo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mapa {
+    height: 400px;
+  }
+
+  .detalle-grid {
+    grid-template-columns: 1fr;
+  }
+}

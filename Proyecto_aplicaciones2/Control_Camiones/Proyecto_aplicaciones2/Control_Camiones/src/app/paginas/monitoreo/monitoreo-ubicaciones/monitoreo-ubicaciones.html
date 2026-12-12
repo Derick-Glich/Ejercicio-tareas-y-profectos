@@ -1,0 +1,266 @@
+
+<div class="pagina-monitoreo">
+
+  <div class="encabezado">
+    <div>
+      <h1>Monitoreo GPS</h1>
+      <p>Consulta y supervisa las ubicaciones de los trailers registrados.</p>
+    </div>
+
+    <div class="indicador">
+      <span class="punto-indicador"></span>
+      Sistema de monitoreo
+    </div>
+  </div>
+
+  @if (cargando) {
+    <div class="mensaje">
+      Cargando información del monitoreo GPS...
+    </div>
+  }
+
+  @if (mensajeError) {
+    <div class="mensaje-error">
+      {{ mensajeError }}
+    </div>
+  }
+
+  @if (!cargando && !mensajeError) {
+
+    @if (trailers.length > 0) {
+
+      <div class="tarjetas-resumen">
+
+        <div class="tarjeta">
+          <span>Total de trailers</span>
+          <strong>{{ trailers.length }}</strong>
+          <small>Registrados en el sistema</small>
+        </div>
+
+        <div class="tarjeta">
+          <span>Ubicaciones registradas</span>
+          <strong>{{ ubicaciones.length }}</strong>
+          <small>Registros GPS almacenados</small>
+        </div>
+
+        <div class="tarjeta">
+          <span>Simulación GPS</span>
+          <strong class="estado-simulacion">
+            {{ simulacionActiva ? 'Activa' : 'Detenida' }}
+          </strong>
+          <small>Actualización cada 10 segundos</small>
+        </div>
+
+      </div>
+
+      <div class="panel-monitoreo">
+
+        <div class="titulo-panel">
+          <div>
+            <h2>Ubicación del trailer</h2>
+            <p>Selecciona un trailer para consultar su ubicación.</p>
+          </div>
+        </div>
+
+        <div class="selector-trailer">
+          <label for="trailerSeleccionado">Seleccionar trailer</label>
+
+          <select
+            id="trailerSeleccionado"
+            [value]="trailerSeleccionadoId ?? ''"
+            (change)="seleccionarTrailer($event)">
+
+            @for (trailer of trailers; track trailer.id) {
+              <option [value]="trailer.id">
+                {{ trailer.placa }} - {{ trailer.tipoTrailer }}
+              </option>
+            }
+
+          </select>
+        </div>
+
+        @if (trailerSeleccionado; as trailer) {
+
+          <div class="informacion-trailer">
+
+            <div>
+              <span>Placa</span>
+              <strong>{{ trailer.placa }}</strong>
+            </div>
+
+            <div>
+              <span>Tipo</span>
+              <strong>{{ trailer.tipoTrailer }}</strong>
+            </div>
+
+            <div>
+              <span>Estado operativo</span>
+              <strong>{{ trailer.estado }}</strong>
+            </div>
+
+          </div>
+
+        }
+
+        @if (ubicacionSeleccionada; as ubicacion) {
+
+          <div class="ubicacion-actual">
+
+            <div class="encabezado-ubicacion">
+              <div>
+                <h3>Última ubicación registrada</h3>
+                <p>Coordenadas geográficas del trailer seleccionado.</p>
+              </div>
+              <span class="etiqueta-gps">GPS</span>
+            </div>
+
+            <div class="coordenadas">
+
+              <div class="coordenada">
+                <span>Latitud</span>
+                <strong>{{ ubicacion.latitud | number:'1.6-6' }}</strong>
+              </div>
+
+              <div class="coordenada">
+                <span>Longitud</span>
+                <strong>{{ ubicacion.longitud | number:'1.6-6' }}</strong>
+              </div>
+
+            </div>
+
+            <div class="fecha-actualizacion">
+              <span>Última actualización:</span>
+              <strong>
+                {{ ubicacion.fechaActualizacion | date:'dd/MM/yyyy HH:mm:ss' }}
+              </strong>
+            </div>
+
+            <a
+              class="boton-mapa"
+              [href]="obtenerEnlaceMapa(ubicacion)"
+              target="_blank"
+              rel="noopener noreferrer">
+              Consultar coordenadas en Google Maps
+            </a>
+
+          </div>
+
+        } @else {
+
+          <div class="mensaje">
+            Este trailer todavía no tiene una ubicación registrada.
+          </div>
+
+        }
+
+        <div class="controles-gps">
+
+          <div>
+            <h3>Control de simulación GPS</h3>
+            <p>
+              La simulación genera nuevas coordenadas para demostrar
+              el seguimiento periódico del trailer.
+            </p>
+          </div>
+
+          <div class="botones-gps">
+
+            <button
+              class="boton-iniciar"
+              (click)="iniciarSimulacion()"
+              [disabled]="simulacionActiva || !ubicacionSeleccionada">
+              Iniciar simulación
+            </button>
+
+            <button
+              class="boton-detener"
+              (click)="detenerSimulacion()"
+              [disabled]="!simulacionActiva">
+              Detener simulación
+            </button>
+
+          </div>
+
+        </div>
+
+        @if (mensajeExito) {
+          <div class="mensaje-exito">
+            {{ mensajeExito }}
+          </div>
+        }
+
+      </div>
+
+      <div class="panel-historial">
+
+        <div class="titulo-panel">
+          <div>
+            <h2>Historial de ubicaciones</h2>
+            <p>Registros de coordenadas del trailer seleccionado.</p>
+          </div>
+
+          <span class="total-historial">
+            {{ historialSeleccionado.length }} registros
+          </span>
+        </div>
+
+        @if (historialSeleccionado.length > 0) {
+
+          <div class="tabla-contenedor">
+
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Latitud</th>
+                  <th>Longitud</th>
+                  <th>Fecha y hora</th>
+                  <th>Ubicación</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (ubicacion of historialSeleccionado; track ubicacion.id; let i = $index) {
+                  <tr>
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ ubicacion.latitud | number:'1.6-6' }}</td>
+                    <td>{{ ubicacion.longitud | number:'1.6-6' }}</td>
+                    <td>
+                      {{ ubicacion.fechaActualizacion | date:'dd/MM/yyyy HH:mm:ss' }}
+                    </td>
+                    <td>
+                      <a
+                        [href]="obtenerEnlaceMapa(ubicacion)"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Ver ubicación
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+
+          </div>
+
+        } @else {
+
+          <div class="mensaje">
+            Todavía no existen registros de ubicación para este trailer.
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="mensaje">
+        No hay trailers registrados. Primero registra un trailer para utilizar el monitoreo GPS.
+      </div>
+
+    }
+
+  }
+
+</div>

@@ -1,0 +1,440 @@
+
+<div class="dashboard">
+
+  <header class="encabezado-dashboard">
+    <div>
+      <h1>Panel de control</h1>
+      <p>Resumen operativo y estadístico del sistema de monitoreo y control de tráileres.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-actualizar"
+      (click)="cargarDashboard()"
+      [disabled]="cargando">
+      {{ cargando ? 'Actualizando...' : '↻ Actualizar datos' }}
+    </button>
+  </header>
+
+  @if (mensajeError) {
+    <div class="mensaje-error">
+      {{ mensajeError }}
+    </div>
+  }
+
+  @if (cargando) {
+    <div class="estado-carga">
+      Cargando información del sistema...
+    </div>
+  } @else {
+
+    <!-- INDICADORES OPERATIVOS -->
+    <section class="seccion-dashboard">
+      <div class="titulo-seccion">
+        <h2>Resumen operativo</h2>
+        <p>Estado actual de la flota y los viajes.</p>
+      </div>
+
+      <section class="indicadores">
+
+        <article class="tarjeta-indicador azul">
+          <div class="indicador-icono">🚛</div>
+          <div>
+            <span>Total de tráileres</span>
+            <strong>{{ totalTrailers }}</strong>
+            <small>Unidades registradas</small>
+          </div>
+        </article>
+
+        <article class="tarjeta-indicador verde">
+          <div class="indicador-icono">✓</div>
+          <div>
+            <span>Disponibles</span>
+            <strong>{{ contarEstado('Disponible') }}</strong>
+            <small>Unidades disponibles</small>
+          </div>
+        </article>
+
+        <article class="tarjeta-indicador morado">
+          <div class="indicador-icono">↗</div>
+          <div>
+            <span>En tránsito</span>
+            <strong>{{ contarEstado('En tránsito') }}</strong>
+            <small>Unidades en movimiento</small>
+          </div>
+        </article>
+
+        <article class="tarjeta-indicador turquesa">
+          <div class="indicador-icono">🌎</div>
+          <div>
+            <span>Países</span>
+            <strong>{{ totalPaises }}</strong>
+            <small>Con tráileres registrados</small>
+          </div>
+        </article>
+
+        <article class="tarjeta-indicador naranja">
+          <div class="indicador-icono">⇄</div>
+          <div>
+            <span>Viajes en curso</span>
+            <strong>{{ viajesEnCurso }}</strong>
+            <small>Viajes internacionales</small>
+          </div>
+        </article>
+
+        <article class="tarjeta-indicador rojo">
+          <div class="indicador-icono">!</div>
+          <div>
+            <span>Viajes retrasados</span>
+            <strong>{{ viajesRetrasados }}</strong>
+            <small>Requieren atención</small>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="resumen-viajes">
+
+        <article class="resumen-item">
+          <span>Viajes programados</span>
+          <strong>{{ viajesProgramados }}</strong>
+        </article>
+
+        <article class="resumen-item">
+          <span>Viajes completados</span>
+          <strong>{{ viajesCompletados }}</strong>
+        </article>
+
+        <article class="resumen-item alerta">
+          <span>Ubicaciones sin actualizar (más de 30 min)</span>
+          <strong>{{ ubicacionesDesactualizadas }}</strong>
+        </article>
+
+      </section>
+    </section>
+
+    <!-- GRÁFICAS OPERATIVAS -->
+    <section class="seccion-dashboard">
+      <div class="titulo-seccion">
+        <h2>Distribución operativa</h2>
+        <p>Estado de los tráileres y distribución geográfica.</p>
+      </div>
+
+      <section class="graficas">
+
+        <article class="panel">
+          <div class="panel-titulo">
+            <h2>Tráileres por estado</h2>
+            <span>Distribución operativa</span>
+          </div>
+
+          @for (item of indicadoresEstados; track item.nombre) {
+            <div class="barra-contenedor">
+              <div class="barra-informacion">
+                <span>
+                  <i [style.background]="colorEstado(item.nombre)"></i>
+                  {{ item.nombre }}
+                </span>
+                <strong>{{ item.cantidad }}</strong>
+              </div>
+
+              <div class="barra-fondo">
+                <div
+                  class="barra-valor"
+                  [style.width.%]="item.porcentaje"
+                  [style.background]="colorEstado(item.nombre)">
+                </div>
+              </div>
+            </div>
+          } @empty {
+            <p>No hay tráileres registrados.</p>
+          }
+        </article>
+
+        <article class="panel">
+          <div class="panel-titulo">
+            <h2>Distribución por país</h2>
+            <span>País actual de cada unidad</span>
+          </div>
+
+          @for (item of indicadoresPaises; track item.pais) {
+            <div class="barra-contenedor">
+              <div class="barra-informacion">
+                <span>{{ item.pais }}</span>
+                <strong>{{ item.cantidad }}</strong>
+              </div>
+
+              <div class="barra-fondo">
+                <div
+                  class="barra-valor barra-pais"
+                  [style.width.%]="item.porcentaje">
+                </div>
+              </div>
+            </div>
+          } @empty {
+            <p>No hay información de países disponible.</p>
+          }
+        </article>
+
+      </section>
+    </section>
+
+    <!-- NUEVO: INDICADORES ESTADÍSTICOS -->
+    <section class="seccion-dashboard estadisticas">
+
+      <div class="titulo-seccion">
+        <h2>Indicadores estadísticos</h2>
+        <p>Análisis del rendimiento de las rutas y operaciones internacionales.</p>
+      </div>
+
+      <!-- 8. PORCENTAJE DE VIAJES COMPLETADOS -->
+      <article class="panel panel-porcentaje">
+        <div>
+          <span class="etiqueta-indicador">Indicador 8</span>
+          <h2>Porcentaje de viajes completados</h2>
+          <p>Proporción de viajes completados respecto a los viajes no cancelados.</p>
+        </div>
+
+        <div class="porcentaje-visual">
+          <strong>{{ porcentajeViajesCompletados | number:'1.1-1' }}%</strong>
+          <div class="barra-fondo">
+            <div
+              class="barra-valor barra-exito"
+              [style.width.%]="porcentajeViajesCompletados">
+            </div>
+          </div>
+          <small>{{ viajesCompletados }} viajes completados</small>
+        </div>
+      </article>
+
+      <section class="estadisticas-grid">
+
+        <!-- 1. TIEMPO PROMEDIO POR RUTA -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 1</span>
+            <h2>Tiempo promedio por ruta</h2>
+            <span>Duración de viajes completados</span>
+          </div>
+
+          @for (item of tiemposPromedioRuta; track item.ruta) {
+            <div class="estadistica-fila">
+              <div class="estadistica-cabecera">
+                <strong>{{ item.ruta }}</strong>
+                <span>{{ formatoHoras(item.horas) }}</span>
+              </div>
+              <div class="barra-fondo">
+                <div
+                  class="barra-valor barra-azul"
+                  [style.width.%]="(item.horas / maximo(tiemposPromedioRuta.map(x => x.horas))) * 100">
+                </div>
+              </div>
+              <small>{{ item.cantidad }} viajes analizados</small>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin datos de llegadas reales.</p>
+          }
+        </article>
+
+        <!-- 2. TIEMPO PROMEDIO EN ADUANAS -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 2</span>
+            <h2>Tiempo promedio de espera en aduanas</h2>
+            <span>Tiempo entre entrada y salida del puesto</span>
+          </div>
+
+          @for (item of tiemposPromedioAduana; track item.pais + item.puesto) {
+            <div class="estadistica-fila">
+              <div class="estadistica-cabecera">
+                <strong>{{ item.puesto }}</strong>
+                <span>{{ formatoHoras(item.horas) }}</span>
+              </div>
+              <small>{{ item.pais }} · {{ item.cantidad }} cruces</small>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin datos de entrada y salida de aduanas.</p>
+          }
+        </article>
+
+        <!-- 3. RUTAS CON MAYORES RETRASOS -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 3</span>
+            <h2>Rutas con mayores retrasos</h2>
+            <span>Retraso promedio frente a la llegada estimada</span>
+          </div>
+
+          @for (item of rutasConRetrasos; track item.ruta) {
+            <div class="estadistica-fila">
+              <div class="estadistica-cabecera">
+                <strong>{{ item.ruta }}</strong>
+                <span class="valor-retraso">{{ formatoHoras(item.horas) }}</span>
+              </div>
+              <small>{{ item.cantidad }} viajes retrasados</small>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin retrasos reales registrados.</p>
+          }
+        </article>
+
+        <!-- 4. DISTANCIAS -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 4</span>
+            <h2>Distancia planificada vs. recorrida</h2>
+            <span>Comparación de kilómetros por viaje</span>
+          </div>
+
+          @for (item of comparacionDistancias; track $index) {
+            <div class="estadistica-fila">
+              <strong>{{ item.ruta }}</strong>
+
+              <div class="distancias-datos">
+                <span>Planificada: <b>{{ item.planificada | number:'1.0-0' }} km</b></span>
+                <span>Recorrida: <b>{{ item.recorrida | number:'1.0-0' }} km</b></span>
+              </div>
+
+              <small [class.valor-retraso]="item.diferencia > 0">
+                Diferencia: {{ item.diferencia > 0 ? '+' : '' }}{{ item.diferencia | number:'1.0-0' }} km
+              </small>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin distancias registradas.</p>
+          }
+        </article>
+
+        <!-- 5. VIAJES POR TRAILER -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 5</span>
+            <h2>Cantidad de viajes por tráiler</h2>
+            <span>Actividad registrada por unidad</span>
+          </div>
+
+          @for (item of viajesPorTrailer; track item.placa) {
+            <div class="estadistica-fila">
+              <div class="estadistica-cabecera">
+                <strong>{{ item.placa }}</strong>
+                <span>{{ item.cantidad }} viajes</span>
+              </div>
+              <div class="barra-fondo">
+                <div
+                  class="barra-valor barra-verde"
+                  [style.width.%]="(item.cantidad / maximo(viajesPorTrailer.map(x => x.cantidad))) * 100">
+                </div>
+              </div>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin viajes registrados.</p>
+          }
+        </article>
+
+        <!-- 6. OPERACIONES POR PAÍS -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 6</span>
+            <h2>Países con mayor volumen de operaciones</h2>
+            <span>Orígenes, destinos y cruces fronterizos</span>
+          </div>
+
+          @for (item of operacionesPorPais; track item.pais) {
+            <div class="estadistica-fila">
+              <div class="estadistica-cabecera">
+                <strong>{{ item.pais }}</strong>
+                <span>{{ item.cantidad }} operaciones</span>
+              </div>
+              <div class="barra-fondo">
+                <div
+                  class="barra-valor barra-morado"
+                  [style.width.%]="(item.cantidad / maximo(operacionesPorPais.map(x => x.cantidad))) * 100">
+                </div>
+              </div>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin operaciones registradas.</p>
+          }
+        </article>
+
+        <!-- 7. TRÁNSITO ENTRE PAÍSES -->
+        <article class="panel">
+          <div class="panel-titulo">
+            <span class="etiqueta-indicador">Indicador 7</span>
+            <h2>Tiempo promedio de tránsito entre países</h2>
+            <span>Estimación por segmentos de ruta</span>
+          </div>
+
+          @for (item of tiemposTransitoPaises; track item.origen + item.destino) {
+            <div class="estadistica-fila">
+              <div class="estadistica-cabecera">
+                <strong>{{ item.origen }} → {{ item.destino }}</strong>
+                <span>{{ formatoHoras(item.horas) }}</span>
+              </div>
+              <small>{{ item.cantidad }} tramos analizados</small>
+            </div>
+          } @empty {
+            <p class="sin-datos">Sin tramos con fechas suficientes.</p>
+          }
+        </article>
+
+      </section>
+    </section>
+
+    <!-- VIAJES RECIENTES -->
+    <section class="panel tabla-panel">
+      <div class="panel-titulo">
+        <div>
+          <h2>Viajes recientes</h2>
+          <span>Últimos cinco viajes registrados</span>
+        </div>
+      </div>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Tráiler</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>País actual</th>
+              <th>Salida</th>
+              <th>Llegada estimada</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (viaje of obtenerViajesRecientes(); track viaje.id) {
+              <tr>
+                <td>{{ nombreTrailer(viaje.trailerId) }}</td>
+                <td>{{ viaje.paisOrigen }}</td>
+                <td>{{ viaje.paisDestino }}</td>
+                <td>{{ viaje.paisActual }}</td>
+                <td>{{ viaje.fechaSalida | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ viaje.fechaEstimadaLlegada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>
+                  <span
+                    class="estado-viaje"
+                    [style.background]="colorEstadoViaje(viaje.estado)">
+                    {{ viaje.estado }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7">Todavía no hay viajes registrados.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="pie-dashboard">
+      <span>Última actualización:</span>
+      {{ fechaActualizacion | date:'dd/MM/yyyy HH:mm:ss' }}
+    </footer>
+
+  }
+
+</div>

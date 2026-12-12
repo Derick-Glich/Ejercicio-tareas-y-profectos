@@ -1,0 +1,185 @@
+<div class="contenedor-busqueda">
+
+  <div class="encabezado">
+    <h1>Búsqueda de tráileres</h1>
+    <p>Localiza un tráiler mediante su número de placa.</p>
+  </div>
+
+  <section class="buscador">
+
+    <form (ngSubmit)="buscarTrailer()">
+
+      <input
+        type="text"
+        name="placa"
+        [(ngModel)]="placa"
+        placeholder="Ej. C123BCD"
+        autocomplete="off"
+      >
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Buscando...' : 'Buscar tráiler' }}
+      </button>
+
+    </form>
+
+    @if (mensajeError) {
+      <p class="error">{{ mensajeError }}</p>
+    }
+
+  </section>
+
+  @if (trailer) {
+
+    <section class="resultado">
+
+      <div class="titulo-resultado">
+        <div>
+          <h2>{{ trailer.placa }}</h2>
+          <p>Información general del tráiler</p>
+        </div>
+        <span class="estado">{{ trailer.estado }}</span>
+      </div>
+
+      <div class="datos-grid">
+
+        <div>
+          <span>País de registro</span>
+          <strong>{{ trailer.paisRegistro }}</strong>
+        </div>
+
+        <div>
+          <span>Tipo de tráiler</span>
+          <strong>{{ trailer.tipoTrailer }}</strong>
+        </div>
+
+        <div>
+          <span>Capacidad</span>
+          <strong>{{ trailer.capacidad | number }} kg</strong>
+        </div>
+
+        <div>
+          <span>Descripción</span>
+          <strong>{{ trailer.descripcion }}</strong>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="resultado">
+
+      <h2>Ubicación GPS</h2>
+
+      @if (ultimaUbicacion) {
+
+        <div class="datos-grid">
+
+          <div>
+            <span>Latitud</span>
+            <strong>{{ ultimaUbicacion.latitud | number:'1.4-6' }}</strong>
+          </div>
+
+          <div>
+            <span>Longitud</span>
+            <strong>{{ ultimaUbicacion.longitud | number:'1.4-6' }}</strong>
+          </div>
+
+          <div>
+            <span>Última actualización</span>
+            <strong>
+              {{ ultimaUbicacion.fechaActualizacion | date:'dd/MM/yyyy HH:mm:ss' }}
+            </strong>
+          </div>
+
+        </div>
+
+        <a
+          [href]="obtenerEnlaceMapa(ultimaUbicacion)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver ubicación en Google Maps
+        </a>
+
+      } @else {
+        <p>No hay ubicaciones GPS registradas</p>
+      }
+
+    </section>
+
+    <section class="resultado">
+
+      <h2>Historial de ubicaciones</h2>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Latitud</th>
+              <th>Longitud</th>
+              <th>Fechaa de actualización</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (u of ubicaciones; track u.id) {
+              <tr>
+                <td>{{ u.latitud }}</td>
+                <td>{{ u.longitud }}</td>
+                <td>{{ u.fechaActualizacion | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3">No hay historial disponible.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <section class="resultado">
+
+      <h2>Historial de viajes</h2>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Ruta</th>
+              <th>País actual</th>
+              <th>Salida</th>
+              <th>Llegada estimada</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (v of viajes; track v.id) {
+              <tr>
+                <td>{{ v.paisOrigen }}</td>
+                <td>{{ v.paisDestino }}</td>
+                <td>{{ v.ruta }}</td>
+                <td>{{ v.paisActual }}</td>
+                <td>{{ v.fechaSalida | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ v.fechaEstimadaLlegada | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ v.estado }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7">Este tráiler no cuenta con ningun viaje registrado</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  }
+
+</div>
